@@ -42,7 +42,10 @@ exports.run=async()=>{
   let maximizedForAuthoring=false, markdownReopened=false;
   // Owned QA host only: expanded single-source/draft regression needs another
   // round trip through review. Keep per-action/product timeouts unchanged.
-  for(let i=0;!fs.existsSync(path.join(testDir,'ui-done.json'))&&i<1800;i++){
+  // The added native GIF animation/security checks extend the complete UI
+  // journey. Keep every assertion/product timeout; give the host handshake
+  // 30 extra seconds so it does not close a successfully progressing webview.
+  for(let i=0;!fs.existsSync(path.join(testDir,'ui-done.json'))&&i<2100;i++){
     if(!maximizedForAuthoring&&fs.existsSync(path.join(testDir,'authoring-maximize'))){
       await vscode.commands.executeCommand('workbench.action.toggleMaximizeEditorGroup');
       maximizedForAuthoring=true;

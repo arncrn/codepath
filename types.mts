@@ -510,6 +510,12 @@ export interface WorkspaceState {
   comparisonWalkthroughs?: SavedComparisonWalkthrough[];
   gitViewed?: GitViewedRecord[];
 }
+export interface ProjectGif {
+  base64: string;
+  width: number;
+  height: number;
+  frames: number;
+}
 export interface Overview {
   root: string;
   project: string;

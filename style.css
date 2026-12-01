@@ -84,6 +84,8 @@
 .overview-document .markdown-body { font-size: 14px; line-height: 1.8; overflow-wrap: anywhere; max-width: 76ch; }
 .overview-document .markdown-body p { margin: 10px 0; }
 .overview-document .markdown-body > :first-child { margin-top: 0; }
+.overview-document .project-gif { display: block; max-width: 100%; height: auto; }
+.overview-document .project-gif-fallback { color: var(--muted); }
 .overview-document textarea { display: block; width: 100%; min-height: 340px; margin: 12px 0; font-family: var(--vscode-editor-font-family, monospace); font-size: 12px; line-height: 1.7; }
 .overview-warning { padding: 12px; border: 1px solid var(--vscode-inputValidation-warningBorder, #d7bd7e); border-radius: 6px; background: var(--vscode-inputValidation-warningBackground, #fcf6e8); font-size: 12px; line-height: 1.7; margin: 12px 0; overflow-wrap: anywhere; }
 .overview-preview { margin-top: 20px; }

@@ -7,6 +7,7 @@ import { spawn, execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { openWorkspace } from "./workspace.mjs";
 import { createGitComparison } from "./git-comparison.mjs";
+import { readProjectGif } from "./project-media.mjs";
 import {
   parseComparisonAuthoring,
   parseWalkthroughComparisonNote,
@@ -70,7 +71,7 @@ export async function startProjectService(
     function request(route: "/api/state"): Promise<Overview>;
     function request(route: string, body?: unknown): Promise<unknown>;
     async function request(route: string, body?: unknown): Promise<unknown> {
-      if (!["/api/state", "/api/call"].includes(route))
+      if (!["/api/state", "/api/call", "/api/project-gif"].includes(route))
         throw Error("Unsupported service request.");
       const r = await fetch(url + route, {
         method: body ? "POST" : "GET",
@@ -283,25 +284,28 @@ export async function startProjectService(
             return json(res, 401, { error: "Local session token required." });
           if (req.method === "GET" && route === "/api/state")
             return json(res, 200, workspace.overview());
+          if (req.method === "POST" && route === "/api/project-gif") {
+            const input: unknown = await body(req);
+            owner.assertWritable();
+            return json(res, 200, readProjectGif(root, input));
+          }
           if (req.method === "POST" && route === "/api/call") {
             const a = await body(req);
             owner.assertWritable();
             if (a.name === "get_git_viewed") {
               return json(res, 200, {
-                pairs: git!
-                  .viewedPairs(a.arguments?.listId)
-                  .map((pair) =>
-                    pair.identity
-                      ? {
-                          fileId: pair.fileId,
-                          ...workspace.gitViewed(pair.identity),
-                        }
-                      : {
-                          fileId: pair.fileId,
-                          disabledReason: pair.disabledReason,
-                          viewed: false,
-                        }
-                  ),
+                pairs: git!.viewedPairs(a.arguments?.listId).map((pair) =>
+                  pair.identity
+                    ? {
+                        fileId: pair.fileId,
+                        ...workspace.gitViewed(pair.identity),
+                      }
+                    : {
+                        fileId: pair.fileId,
+                        disabledReason: pair.disabledReason,
+                        viewed: false,
+                      }
+                ),
               });
             }
             if (a.name === "set_git_viewed") {

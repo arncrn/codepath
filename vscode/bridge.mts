@@ -1,6 +1,7 @@
 import path from "node:path";
 import crypto from "node:crypto";
 import { tools } from "../tools.mjs";
+import { projectGifPath } from "../media-path.mjs";
 import type {
   SourceIndex,
   ToolClient,
@@ -51,6 +52,20 @@ export async function dispatchWebviewRequest(
     | undefined;
   if (route === "/api/state" && body === undefined)
     return service.request(route);
+  if (route === "/api/project-gif") {
+    if (
+      !body ||
+      typeof body !== "object" ||
+      Array.isArray(body) ||
+      Object.keys(body).length !== 1 ||
+      !("file" in body)
+    )
+      throw Error("Use a project-local GIF path.");
+    projectGifPath(body.file);
+    // The owning service admits the actual file and format; no file URI,
+    // network privilege or workspace root is accepted from the webview.
+    return service.request(route, body);
+  }
   if (route === "/api/call" && input && toolNames.has(input.name)) {
     if (JSON.stringify(body).length > 2 * 1024 * 1024)
       throw Error("Request exceeds 2 MiB.");

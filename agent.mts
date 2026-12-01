@@ -61,7 +61,7 @@ if (args.includes("--call")) {
             ? m.params!.protocolVersion
             : "2025-06-18",
           capabilities: { tools: {} },
-          serverInfo: { name: "codepath-prototype", version: "0.8.1" },
+          serverInfo: { name: "codepath-prototype", version: "0.8.2" },
           instructions: walkthroughAuthoringInstructions,
         },
       });

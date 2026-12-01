@@ -1,0 +1,15 @@
+interface:
+  display_name: Guided Study
+  short_description: Study documents or videos and create Anki Q&A cards
+  default_prompt: Use $guided-study to prepare this source, including whole-video
+    context when applicable, then pretest what I know, skip demonstrated instruction,
+    teach gaps through retrieval practice, and create Anki Q&A cards.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

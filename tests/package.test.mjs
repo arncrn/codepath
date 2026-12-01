@@ -27,6 +27,30 @@ test("VSIX allowlist includes runtime assets, never demo caches or source metada
     "tools.mjs",
     "types.mjs",
   ];
+  const teachingAssets = [
+    "skills/README.md",
+    "skills/source-to-lesson/SKILL.md",
+    "skills/source-to-lesson/references/rubric.md",
+    "skills/source-to-lesson/references/study-loop.md",
+    "skills/source-to-lesson/references/spaced-review.md",
+    "skills/source-to-lesson/references/codepath-publishing.md",
+    "skills/source-to-lesson/references/acceptance-cases.md",
+    "skills/source-to-lesson/examples/README.md",
+    "skills/source-to-lesson/examples/levels-overview.md",
+    "skills/source-to-lesson/examples/learning-steps.txt",
+    "skills/source-to-lesson/examples/learning-cards.json",
+    "skills/source-to-lesson/examples/learning-flow.json",
+    "skills/source-to-lesson/templates/unit.md",
+    "skills/guided-study/SKILL.md",
+    "skills/guided-study/references/assessment.md",
+    "skills/guided-study/references/cards.md",
+    "skills/guided-study/references/evidence.md",
+    "skills/guided-study/references/progress.md",
+    "skills/guided-study/references/sources.md",
+    "skills/guided-study/references/video.md",
+    "skills/guided-study/agents/openai.yaml",
+    "skills/guided-study/assets/icon.svg",
+  ];
   const unwanted = [
     "dist/.cache/checkout-go",
     "dist/.cache/demo.js",
@@ -35,10 +59,18 @@ test("VSIX allowlist includes runtime assets, never demo caches or source metada
     "ui.tsx",
     "workspace.mts",
     "skills/codepath/private.json",
+    "skills/source-to-lesson/private.json",
+    "skills/source-to-lesson/examples/learner-answers.md",
+    "skills/source-to-lesson/references/connection.json",
+    "skills/guided-study/session.md",
+    "skills/guided-study/assets/private.json",
+    "skills/guided-study/cache/audio.wav",
+    "skills/guided-study/references/transcript.json",
     "prompts/unrelated.md",
   ];
   for (const file of [
     ...release.map((file) => "dist/" + file),
+    ...teachingAssets,
     ...unwanted,
     "skills/codepath/SKILL.md",
     "prompts/codepath.md",
@@ -58,6 +90,7 @@ test("VSIX allowlist includes runtime assets, never demo caches or source metada
   for (const file of release) assert.ok(files.includes("dist/" + file), file);
   assert.ok(files.includes("skills/codepath/SKILL.md"));
   assert.ok(files.includes("prompts/codepath.md"));
+  for (const file of teachingAssets) assert.ok(files.includes(file), file);
   for (const file of unwanted)
     assert.ok(!files.includes(file), file + " must not ship");
 });

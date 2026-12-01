@@ -3,6 +3,11 @@ import type { Walkthrough } from "../types.mjs";
 import { errorMessage, walkthroughOverviewLimit } from "../types.mjs";
 import { saveWalkthroughOverview } from "./api";
 import { MarkdownBody } from "./markdown-body";
+import { ProjectGif } from "./project-gif";
+
+const renderGif = (href: string, alt: string) => (
+  <ProjectGif key={href} href={href} alt={alt} />
+);
 
 const template = `## Big picture
 
@@ -29,6 +34,22 @@ interface OverviewDraft {
   revision: number;
   busy: boolean;
   error: string;
+}
+
+function OverviewPreview({ body, hidden }: { body: string; hidden: boolean }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <details
+      className="overview-preview"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
+      <summary>Preview Markdown</summary>
+      <MarkdownBody
+        body={body}
+        renderProjectGif={open && !hidden ? renderGif : undefined}
+      />
+    </details>
+  );
 }
 
 export function WalkthroughPages({
@@ -205,8 +226,9 @@ export function WalkthroughOverview({
               </label>
               <p className="overview-help">
                 Explain the big picture, key concepts, a concrete example, and
-                important caveats. Markdown headings, lists and code blocks are
-                supported.
+                important caveats. Markdown headings, lists, code blocks and
+                project-local GIFs are supported. Use paths such as
+                /media/movement.gif.
               </p>
               <textarea
                 id="overview-text"
@@ -242,13 +264,17 @@ export function WalkthroughOverview({
                   {draft.error}
                 </p>
               )}
-              <details className="overview-preview">
-                <summary>Preview Markdown</summary>
-                <MarkdownBody body={draft.body} />
-              </details>
+              <OverviewPreview
+                key={walkthrough.id}
+                body={draft.body}
+                hidden={hidden}
+              />
             </form>
           ) : walkthrough.overview?.trim() ? (
-            <MarkdownBody body={walkthrough.overview} />
+            <MarkdownBody
+              body={walkthrough.overview}
+              renderProjectGif={!hidden ? renderGif : undefined}
+            />
           ) : (
             <div className="overview-empty">
               <h3>No overview yet</h3>

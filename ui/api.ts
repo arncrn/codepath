@@ -1,6 +1,7 @@
 import type {
   DefinitionLocation,
   Overview,
+  ProjectGif,
   ReferenceContext,
   ToolArgs,
   ToolName,
@@ -76,6 +77,9 @@ export function deleteComparisonNote(
   input: ToolArgs["delete_comparison_note"]
 ) {
   return invokeWorkspaceTool("delete_comparison_note", input);
+}
+export function readProjectGif(file: string) {
+  return request<ProjectGif>("/api/project-gif", { file });
 }
 export function getWalkthrough(walkthroughId: string) {
   return invokeWorkspaceTool("get_walkthrough", { id: walkthroughId });

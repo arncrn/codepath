@@ -12,6 +12,8 @@ await build({
     "source-functions.mts",
     "go-function-scopes.mts",
     "source-project.mts",
+    "media-path.mts",
+    "project-media.mts",
     "references.mts",
     "source-usage.mts",
     "workspace.mts",

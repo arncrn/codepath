@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.8.2 — local GIF demonstrations in Overviews
+
+- Render project-local GIFs beside Overview text and in an explicitly opened Markdown preview; Notes/Variables retain their existing alt-text-only image policy.
+- Load through the authenticated owning service/native host bridge, with no direct workspace file URLs, remote image requests or CSP relaxation.
+- Reject private/excluded paths, aliases, symlinks, nonregular files, invalid GIF framing and oversized files/canvases/animations. Reads check file identity and have no workspace writer.
+- Keep source Markdown, card explanations, Notes/history and Flow unchanged by media display. Retired image replies cannot populate another walkthrough.
+
+After installing, reload the owning VS Code window and reopen Codepath so both the host and UI use the new media reader.
+
 ## 0.8.1 — source-linked authoring contract
 
 - Share the complete Card / attached block Notes / named attached Variables policy between UI guidance and MCP initialization; remove conflicting plain-note guidance.

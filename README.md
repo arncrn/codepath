@@ -4,7 +4,7 @@ A local source walkthrough tool for small JavaScript, TypeScript, React and Go p
 
 This is a prototype, not a complete debugger. It runs inside VS Code as well as in a browser. Its MVP acceptance test is using Codepath to understand and comfortably review Codepath itself—not finishing every backlog feature. See TODO_LIST.md for outstanding work and the verification sections below for checks.
 
-**Release 0.8.1** adds shared source-linked authoring instructions and read-only generated-guide readiness checks. The 0.8 series also replaces repository-wide file cutoffs with on-demand source loading and paged discovery. Walkthrough archiving and automatic main-integration/PR generation are not included.
+**Release 0.8.2** adds workspace-local GIF demonstrations in Overviews without enabling remote images or changing the native CSP. It retains shared source-linked authoring instructions and read-only generated-guide readiness checks. The 0.8 series also replaces repository-wide file cutoffs with on-demand source loading and paged discovery. Walkthrough archiving and automatic main-integration/PR generation are not included.
 
 ## Use in VS Code (recommended)
 
@@ -183,9 +183,23 @@ This removes a coverage restriction, not every scaling bottleneck: cards still c
 
 Ordinary walkthroughs have **Overview** and **Code cards** pages. The overview is a Markdown cheat sheet for the whole behavior: big picture, key concepts/mental model, a worked example, and important caveats. **Explore the code** links to each existing card; it is reading order, not an inferred call graph. Opening a walkthrough with an overview starts on that page. Existing walkthroughs without one still open their cards and offer an explicit **Write overview** / **Use cheat-sheet template** empty state. The selected page/card is local reading position, restored without saving walkthrough data.
 
-Use **Edit overview** to write Markdown and preview it. Text is stored exactly (up to 30,000 characters, never silently truncated), and empty text explicitly clears it. Source cards, explanations, notes, runs and Flow are not rewritten or reviewed by an overview-only save—even when source is unavailable. Drafts survive page/walkthrough navigation, review toggles and polling; revision conflicts or failed requests keep the draft. A later save acknowledgement cannot erase newer typing or a recreated editor. Drafts are in-memory only, not retained across a full reload. Markdown uses the same passive rendering/link policy as Notes; HTML and images do not execute/load. A source-card warning prompts an overview review but does not establish that unchanged overview prose is current.
+Use **Edit overview** to write Markdown and preview it. Text is stored exactly (up to 30,000 characters, never silently truncated), and empty text explicitly clears it. Source cards, explanations, notes, runs and Flow are not rewritten or reviewed by an overview-only save—even when source is unavailable. Drafts survive page/walkthrough navigation, review toggles and polling; revision conflicts or failed requests keep the draft. A later save acknowledgement cannot erase newer typing or a recreated editor. Drafts are in-memory only, not retained across a full reload. Markdown retains the passive rendering/link policy of Notes, with one Overview-only exception: admitted workspace-local GIFs can display inline. HTML, remote images, SVGs and Markdown-supplied data/file URLs remain inert; Notes/Variables still show image alt text only. A source-card warning prompts an overview review but does not establish that unchanged overview prose is current.
 
 Agents create the page through optional `save_walkthrough.overview`, or edit only that page with `save_walkthrough_overview` using `walkthroughId`, `expectedRevision` and `overview`. Omitting the field on a card update preserves it. Read the actual tool schemas for current payloads; older services without the overview capability must be reloaded before overview writes. The `/codepath` skill and **Connect your agent** instructions request the cheat sheet in the first generation. Readback/human review establishes its usefulness; `validate_walkthrough` remains a structural card/Note/Variable check, not an overview quality/completeness checker. Legacy/manual guides may omit the page's authored text. Comparison walkthroughs retain their existing independent Before/After explanation layout.
+
+### Local movement GIFs
+
+Extract demonstrations into the opened project and embed them beside their instructions:
+
+```markdown
+![One complete squat repetition](/media/squat.gif)
+```
+
+Paths are relative to the **opened project root**, not the card or a Markdown file. A leading `/` means the project root, never the operating-system root; `media/squat.gif` also works. Preserve source timing and distinguish a repeating demonstration from prescribed repetitions or duration. The text remains stored exactly through the ordinary Overview tools.
+
+The authenticated service/native bridge reads only regular local GIFs: hidden, excluded, dependency/build, symlink, traversal and out-of-root paths are refused. Limits are 8 MiB per file, 2,073,600 canvas pixels, 600 frames and 67,108,864 composited frame-pixels. GIF structure is checked before the browser decodes pixels; these bounds do not certify a movement or a browser decoder. No public static-file route or direct workspace URI is added, and the native CSP stays `img-src data:` / `connect-src 'none'`. The Overview and an explicitly opened editor preview opt in; Notes and Variables do not.
+
+Images load when that Overview/preview is shown, not on every poll. To reload a replaced file, switch to Code cards and back or reopen Codepath. Missing, unsupported or over-budget files retain a textual fallback. After installing the update, reload the owning VS Code window so its host and UI both support media. See [media boundaries and tests](docs/project-gif-media.md).
 
 ### Try the overview example
 
@@ -258,6 +272,23 @@ Run `/reload` in Pi, then try:
 Pi's native `/skill:codepath` command also works; the prompt shortcut supplies the shorter `/codepath` spelling and forwards your request. For a custom Pi configuration directory, replace `$HOME/.pi/agent` with that directory.
 
 For **Cursor**, copy `skills/codepath/` into your project's `.cursor/skills/` directory (or your user skills directory), then reload/start a new agent chat and invoke the skill there. Other Agent Skills-compatible clients can use the same folder in their documented skill location; their command syntax may differ. The skill is self-contained and contains no project paths or connection credentials. It uses connected MCP tools when available and the installed extension's Node CLI otherwise. Open **Codepath: Open Walkthroughs** for the target project first; use **Connect your agent** if the agent needs the actual connection paths.
+
+### Source-to-lesson and guided study skills
+
+Two repo-owned skills cover educational resources without turning the supporting program into the lesson:
+
+- [`source-to-lesson`](skills/source-to-lesson/SKILL.md) prepares source-grounded first lessons, meaningful test-first units, plain-language teaching steps/Flow and faithful movement GIFs, with a rubric and approved examples bundled alongside it.
+- [`guided-study`](skills/guided-study/SKILL.md) is the user-supplied companion, imported unchanged: it pretests before teaching, skips instruction only for demonstrated objectives, teaches gaps, preserves coverage/progress and delivers cumulative Anki Q&A exports.
+
+Anki and the learner own spaced-repetition timing. Neither skill adds a scheduler, Anki integration, review queue or reminder service to Codepath. A diagnostic pass permits moving on for now; immediate correction and later observed recall remain separate. Codepath cards and Anki cards have different roles, and learner records stay outside shared skill assets.
+
+From this checkout, load both into Pi without a global copy:
+
+```bash
+pi --skill ./skills/source-to-lesson --skill ./skills/guided-study
+```
+
+Then use `/skill:source-to-lesson` to prepare material or `/skill:guided-study` to study it. Use absolute skill paths when starting Pi in another project so the learning project's working directory/Codepath connection stays correct. Existing running agents/extensions do not acquire the new folders automatically. See [`skills/README.md`](skills/README.md) for scope, portable usage and verification limits; the release allowlist includes the required skill assets for future packaging.
 
 ### One-off prompt
 
@@ -453,6 +484,7 @@ Requires Java 11+; the first run downloads checksum-pinned TLA+ tools 1.7.4. The
     npm run test:ui-refactor
     npm run test:learning-features
     npm run test:markdown
+    npm run test:media
     npm run test:card-layout
     npm run test:function-context
     npm run test:flow

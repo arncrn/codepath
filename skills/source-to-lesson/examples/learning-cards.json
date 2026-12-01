@@ -1,0 +1,44 @@
+[
+  {
+    "id": "read",
+    "title": "Read for understanding",
+    "instructions": "Read one short section.\nWork through its example and resolve unfamiliar terms.",
+    "purpose": "Begin with one short section whose explanation and example you can follow. Resolve unfamiliar terms before asking yourself to reconstruct the idea.",
+    "note": "In the library example, first understand that several physical copies can share one title. This gives you something meaningful to explain later; recognizing the words on the page is not yet evidence that you can recall the distinction."
+  },
+  {
+    "id": "recall",
+    "title": "Explain without looking",
+    "instructions": "Put the source away.\nExplain the idea from memory, in your own words.\nWrite the attempt before you look anything up.",
+    "purpose": "Put the reference away and produce your own explanation. Write down the attempt before checking so you can see what you could supply without help.",
+    "note": "Try answering: Why is a title alone insufficient for a library loan record? Writing before looking preserves the difference between your first attempt and the explanation you discover afterward. Otherwise, a good-looking answer may simply have been copied."
+  },
+  {
+    "id": "check",
+    "title": "Find the exact gap",
+    "instructions": "Compare your explanation with a reliable reference.\nMark the specific fact, step or connection that is missing or wrong.",
+    "purpose": "Compare your attempt with a reliable reference and locate the particular fact, step or connection that needs work.",
+    "note": "For the library question, 'We need to know which book' misses why the title is insufficient: multiple physical copies can share it. Mark that missing connection, rather than merely giving yourself a low score or checking whether your wording is identical."
+  },
+  {
+    "id": "gap",
+    "title": "Does anything need another attempt?",
+    "instructions": "Did you find something missing or wrong?",
+    "purpose": "Use the comparison to decide whether to revisit a specific gap or finish this pass and arrange a later recall attempt.",
+    "note": "Answer yes when you can point to something missing or mistaken in this attempt. Answer no when this comparison has not revealed a further gap. No does not mean you have mastered the topic or proved you will remember it later."
+  },
+  {
+    "id": "repair",
+    "title": "Repair that part, then try again",
+    "instructions": "If yes:\n    Review that specific part.\n    Put the source away, explain again, and check again.\n    Repeat this correction cycle as needed.",
+    "purpose": "When the comparison reveals a gap, look up that specific part. Then hide the reference and make another explanation-and-check attempt.",
+    "note": "After noticing that several copies share a title, revisit that distinction and close the paragraph again. Explain why a copy ID is needed without copying the answer. The loop returns to recall, not to rereading the whole section; repeat as needed rather than treating one correction as lasting retention."
+  },
+  {
+    "id": "later",
+    "title": "Keep the work and plan a later attempt",
+    "instructions": "If no:\n    Keep your attempt and any corrections.\n    Plan to try recalling the idea again after a delay.",
+    "purpose": "Keep the attempt and corrections, then arrange another recall attempt after a delay. That later attempt will show what remains available beyond this session.",
+    "note": "For example, try the library question and one changed example the next day before rereading. Next day is an illustrative choice, not a universal deadline. This step plans that later check; today's corrected answer is not a measurement of later retention."
+  }
+]

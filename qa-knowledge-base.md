@@ -1,5 +1,9 @@
 # Q&A Knowledge Base
 
+### Q: How does guided-study decide which chapter content is important to teach?
+
+**A:** It maps the whole requested chapter and uses centrality, dependency, consequence, transfer, and author emphasis to justify each item's treatment: understand and apply, explain briefly, locate and use, or duplicate. The map retains source-grounded rationales; prior knowledge changes the need for instruction, not importance, and consolidation rechecks the source for omissions and unjustified downgrades. Resumption must repair, save, and verify missing record fields before returning a pending question without its solution.
+
 ### Q: Why separate current Git coverage, immutable explanations and Viewed identity?
 
 **A:** A saved authored walkthrough is a selected source snapshot, not an exhaustive live inventory. Current changes enumerates every allowed candidate and reports restricted/unknown coverage separately; optional links require a matching full paired binding and query. Viewed identifies raw paired versions/modes/paths/group/choices independently of preview availability or whole-index/ref movement. The existing workspace is the single synchronous writer: fresh Git admission finishes before the final owner fence and current-state progress CAS/save/rollback. Exact old versions can recover old progress; tombstones retain revision protection after clearing. No notes migrate or become reviewed.

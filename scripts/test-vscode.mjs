@@ -11,6 +11,7 @@ import {chromium} from 'playwright-core';
 import {callTool} from '../dist/client.mjs';
 import {verifyNativeAuthoring} from './native-authoring-check.mjs';
 import {verifyNativeOverview} from './native-overview-check.mjs';
+import {verifyProjectGifs} from './project-gif-check.mjs';
 import {verifyMarkdown} from './markdown-check.mjs';
 import {verifyNativeGit} from './native-git-check.mjs';
 const base=fileURLToPath(new URL('../',import.meta.url));
@@ -119,6 +120,7 @@ try{
   assert.equal(aliasWalk.steps[1].evidence,'source','Definition evidence stays in metadata, not a jargon badge.');
   assert.equal(await frame.locator('.code-card').nth(1).locator('.function-context').textContent(),'persist');
   await verifyNativeOverview(frame,root,aliasWalkId);
+  await verifyProjectGifs(frame,(name,args)=>callTool(root,name,args),root);
   await verifyNativeAuthoring(frame,root,extensionPath,dir);
   await frame.locator('.code-card[data-step="calculate"]').waitFor({state:'detached'});
   await verifyMarkdown(frame,(name,args)=>callTool(root,name,args),undefined,async()=>{

@@ -1,0 +1,75 @@
+{
+  "title": "Learning — Read, recall, check and repair",
+  "scope": "Approved post-study recall/check/repair example, not the complete diagnostic-first protocol. New lessons prepend the pretest gate and delegate spaced scheduling to Anki/the learner. Unbound reference, not a Codepath save payload.",
+  "summary": "One illustrative study session: read, recall, check, and repair any gap before trying again. The only branch asks whether the comparison revealed something missing or wrong. A later recall attempt is planned at the end, not performed in this session. This is a person's study procedure, not JavaScript execution or automatic grading.",
+  "nodes": [
+    {
+      "id": "read",
+      "kind": "entry",
+      "label": "Read a short section and work through its example"
+    },
+    {
+      "id": "recall",
+      "kind": "process",
+      "label": "Put the source away and explain from memory"
+    },
+    {
+      "id": "check",
+      "kind": "process",
+      "label": "Compare with a reliable reference"
+    },
+    {
+      "id": "gap",
+      "kind": "decision",
+      "label": "Did you find something missing or wrong?"
+    },
+    {
+      "id": "repair",
+      "kind": "process",
+      "label": "Review the specific gap"
+    },
+    {
+      "id": "later",
+      "kind": "exit",
+      "label": "Keep the work and plan a later recall attempt"
+    }
+  ],
+  "edges": [
+    {
+      "from": "read",
+      "to": "recall",
+      "kind": "next",
+      "label": ""
+    },
+    {
+      "from": "recall",
+      "to": "check",
+      "kind": "next",
+      "label": ""
+    },
+    {
+      "from": "check",
+      "to": "gap",
+      "kind": "next",
+      "label": ""
+    },
+    {
+      "from": "gap",
+      "to": "repair",
+      "kind": "true",
+      "label": "Yes"
+    },
+    {
+      "from": "gap",
+      "to": "later",
+      "kind": "false",
+      "label": "No"
+    },
+    {
+      "from": "repair",
+      "to": "recall",
+      "kind": "loop",
+      "label": "Try again without looking"
+    }
+  ]
+}

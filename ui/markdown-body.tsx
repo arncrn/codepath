@@ -1,19 +1,21 @@
 import { Fragment } from "react";
+import type { ReactNode } from "react";
 import { Lexer } from "marked";
 import type { MarkedToken, Token } from "marked";
+import { projectGifPath } from "../media-path.mjs";
 
-// Only built-in lexer tokens are admitted: no HTML renderer, plugins, dynamic
-// tags/attributes or HTML insertion. React escapes every source-controlled string.
-function renderTokens(tokens: Token[]) {
+type GifRenderer = (href: string, alt: string) => ReactNode;
+
+// Passive rendering remains independent of browser/host transport. Only the
+// Overview owner supplies the local-GIF presentation slot; Notes do not.
+function renderTokens(tokens: Token[], image?: GifRenderer) {
   return tokens.map((token, index) => (
-    <Fragment key={index}>{renderToken(token)}</Fragment>
+    <Fragment key={index}>{renderToken(token, image)}</Fragment>
   ));
 }
 
 function safeLink(href: string): string | undefined {
   try {
-    // No base URL: relative/host routes, command URLs and local files must not
-    // gain navigation privileges. Also refuse credential-bearing links.
     if (!/^https?:\/\//i.test(href)) return;
     const url = new URL(href);
     if (
@@ -23,22 +25,20 @@ function safeLink(href: string): string | undefined {
     )
       return url.href;
   } catch {
-    // Invalid URLs are just labels, never a host message or an executable URL.
+    // Invalid URLs remain labels, never host messages or executable URLs.
   }
 }
 
-function renderToken(input: Token) {
-  // A private, unextended Lexer never produces extension (Generic) tokens.
+function renderToken(input: Token, image?: GifRenderer) {
   const token = input as MarkedToken;
   switch (token.type) {
     case "space":
     case "def":
       return null;
     case "paragraph":
-      return <p>{renderTokens(token.tokens)}</p>;
+      return <p>{renderTokens(token.tokens, image)}</p>;
     case "heading": {
-      const content = renderTokens(token.tokens);
-      // Fixed JSX tags only: lexer depth never becomes a source-controlled tag.
+      const content = renderTokens(token.tokens, image);
       switch (token.depth) {
         case 1:
           return <h1>{content}</h1>;
@@ -57,13 +57,13 @@ function renderToken(input: Token) {
       }
     }
     case "del":
-      return <del>{renderTokens(token.tokens)}</del>;
+      return <del>{renderTokens(token.tokens, image)}</del>;
     case "text":
-      return token.tokens ? renderTokens(token.tokens) : token.text;
+      return token.tokens ? renderTokens(token.tokens, image) : token.text;
     case "strong":
-      return <strong>{renderTokens(token.tokens)}</strong>;
+      return <strong>{renderTokens(token.tokens, image)}</strong>;
     case "em":
-      return <em>{renderTokens(token.tokens)}</em>;
+      return <em>{renderTokens(token.tokens, image)}</em>;
     case "codespan":
       return <code>{token.text}</code>;
     case "code":
@@ -74,7 +74,7 @@ function renderToken(input: Token) {
       );
     case "list": {
       const items = token.items.map((item, index) => (
-        <li key={index}>{renderTokens(item.tokens)}</li>
+        <li key={index}>{renderTokens(item.tokens, image)}</li>
       ));
       return token.ordered ? (
         <ol start={token.start || 1}>{items}</ol>
@@ -84,7 +84,7 @@ function renderToken(input: Token) {
     }
     case "link": {
       const href = safeLink(token.href);
-      const label = renderTokens(token.tokens);
+      const label = renderTokens(token.tokens, image);
       return href ? (
         <a href={href} target="_blank" rel="noopener noreferrer">
           {label}
@@ -94,27 +94,39 @@ function renderToken(input: Token) {
       );
     }
     case "image":
-      // Alt text only; not even data: images may create an image element.
-      return token.text;
+      if (!image) return token.text;
+      try {
+        projectGifPath(token.href);
+      } catch {
+        return token.text;
+      }
+      return image(token.href, token.text);
     case "br":
       return <br />;
     case "escape":
       return token.text;
     default:
-      // Unsupported syntax, including raw HTML, remains inert visible text.
+      // No HTML renderer, plugins, dynamic tags/attributes or HTML insertion.
+      // React escapes source strings; unsupported syntax stays inert text.
       return token.raw;
   }
 }
 
 /** Reading only: never normalizes stored text or supplies textarea contents. */
-export function MarkdownBody({ body }: { body: string }) {
+export function MarkdownBody({
+  body,
+  renderProjectGif,
+}: {
+  body: string;
+  renderProjectGif?: GifRenderer;
+}) {
   let content;
   try {
-    // GFM recognizes both ~single~ and ~~double~~ strikethrough. All lexer
-    // output still passes the same passive React-element/URL allowlist.
-    content = renderTokens(new Lexer({ gfm: true }).lex(body));
+    content = renderTokens(
+      new Lexer({ gfm: true }).lex(body),
+      renderProjectGif
+    );
   } catch {
-    // Malformed/pathologically nested input must not take down the reader.
     content = <p>{body}</p>;
   }
   return <div className="markdown-body">{content}</div>;
