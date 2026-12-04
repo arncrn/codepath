@@ -1,6 +1,6 @@
 # Codepath delivery adapter
 
-The lesson, tests and teaching Flow are the educational content. Codepath is a source-linked delivery target, not the definition of the method or a learner scheduler. No extension modifications are required just to author these materials.
+The lesson, tests and teaching Flow are the educational content. Codepath is a source-linked delivery target, not the definition of the method or a learner scheduler. No extension modifications are required just to author these materials. Guided-study uses this adapter for authorized publication of its [linked teaching bundle](../../guided-study/references/grounding.md); otherwise its private artifacts remain explicitly unpublished drafts, not a simulated successful delivery.
 
 For ordinary software walkthroughs/PR reviews, use the separate `codepath` skill. For this teaching task, retain its connection, source-binding and preservation mechanics **without substituting a supporting program's call graph for the learner's procedure**.
 
@@ -55,6 +55,7 @@ For prose-only excerpts with no programming bindings, use explicit source-bound 
 6. Use project-root-relative image paths for supported local GIFs, for example `![Slow movement](/media/slow-movement.gif)`. Check the active viewer's capabilities and current media limits; don't enable arbitrary remote/file/data URLs, SVGs or loosen its security policy. Check actual inline rendering before claiming delivery; an unrelated Markdown preview is not Codepath.
 7. Read the saved Overview and every card/Note/Flow. Compare them with the intended material and preserve a before/after readback when updating existing work. Check `flowState.status` is `current`.
 8. Run `validate_walkthrough` against the latest revision, with genuinely applicable source-bound exceptions, and resolve issues until ready with zero issues. Readiness covers bindings, not teaching quality, source completeness, actual student actions or scientific truth.
+9. For a guided-study bundle, return the actual canonical project root, guide ID/title and revision plus local teaching-card/Flow node to published-ID mappings to the private progress registry. Preserve original-resource identity/version and page/section/timestamp provenance in the teaching content as well as the registry: binding to English carrier text does not verify the original resource. On continuation, retrieve the saved Overview, relevant cards/Notes and Flow with `get_walkthrough`; reconcile changes with the local bundle instead of relying on an old draft or title alone.
 
 In **Study** mode, do not automatically focus/open the lesson Overview, worked example, solutions or instructional GIFs before the learner's diagnostic. Preparing a guide does not mean it should be shown before testing prior knowledge. Keep learner responses private and separate from shared authoring Notes unless explicitly requested.
 

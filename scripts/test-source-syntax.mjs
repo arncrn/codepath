@@ -34,6 +34,9 @@ const files = {
     'export function render(value: string) {\n  return <Box title="&amp;">literal return {value + 2}</Box>;\n}\n',
   "main.go":
     "package main\n/* multiline\nfunc notAKeyword() {}\nfourth line\n*/\nfunc render(value string) string {\n\treturn `raw <img>&amp;\nfunc stillRaw` + value\n}\n",
+  "Checkout.cs":
+    header +
+    'public class Checkout {\n  public int @event() => Résumé();\n  private int Résumé() => 42;\n  string path = @"C:\\temp";\n}\n',
 };
 for (const [file, text] of Object.entries(files))
   fs.writeFileSync(path.join(root, file), text);
@@ -124,7 +127,13 @@ try {
             }))
           );
         const expected = lines.flatMap((line, lineIndex) =>
-          [...line.matchAll(/[A-Za-z_$][\w$]*/g)].map((match) => ({
+          [
+            ...line.matchAll(
+              file.endsWith(".cs")
+                ? /@?[\p{L}_][\p{L}\p{N}_]*/gu
+                : /[A-Za-z_$][\w$]*/g
+            ),
+          ].map((match) => ({
             name: match[0],
             text: match[0],
             tabIndex: 0,
@@ -468,7 +477,7 @@ try {
     JSON.stringify(evidence, null, 2) + "\n"
   );
   console.log(
-    "PASS source syntax browser. JS/TS/JSX/TSX/Go coloring, full/focus text conservation, escaping, all original reference attributes, nested right-click/Control/Meta/Enter gestures and real definition insertions. VS Code transport is simulated, not a native IDE run."
+    "PASS source syntax browser. JS/TS/JSX/TSX/Go/C# coloring, full/focus text conservation, escaping, all original reference attributes, nested right-click/Control/Meta/Enter gestures and real definition insertions. VS Code transport is simulated, not a native IDE run."
   );
 } finally {
   await browser?.close();

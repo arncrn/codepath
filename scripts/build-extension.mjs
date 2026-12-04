@@ -11,6 +11,7 @@ await build({
     "source-parser.mts",
     "source-functions.mts",
     "go-function-scopes.mts",
+    "csharp-source.mts",
     "source-project.mts",
     "media-path.mts",
     "project-media.mts",

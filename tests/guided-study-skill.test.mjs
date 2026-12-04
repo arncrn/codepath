@@ -139,6 +139,43 @@ test("consolidation policy challenges the map and preserves valid evidence while
   assert.match(consolidation, /prevent a claim of full chapter completion/);
 });
 
+test("progress storage has a discoverable private default and preserves existing identities", () => {
+  assert.match(progress, /~\/\.codepath\/studies\/<study-id>\/record\.md/);
+  assert.match(progress, /agreement before the first write of learner history/);
+  assert.match(progress, /Do not silently create a second record/);
+  assert.match(
+    progress,
+    /outside the source repository and installed skill package/
+  );
+  assert.match(progress, /Never overwrite an unrelated record/);
+  const template = progress.match(/```markdown\n([\s\S]*?)```/)?.[1];
+  assert.ok(template);
+  for (const field of ["Record:", "Storage mode:", "Last verified save:"]) {
+    assert.ok(template.includes(field), `Missing storage field: ${field}`);
+  }
+});
+
+test("tutor exposes verified progress at startup, resumption and each substantive turn", () => {
+  assert.match(
+    skill,
+    /Read \[progress.md\]\(references\/progress.md\) at session start/
+  );
+  assert.match(
+    progress,
+    /first study response, every resumption, and each checkpoint/
+  );
+  assert.match(progress, /clickable Markdown link and the exact record path/);
+  assert.match(progress, /before ending each substantive tutoring turn/);
+  assert.match(progress, /read the saved record back/);
+  assert.match(progress, /pending question without its answer/);
+  assert.match(progress, /Do not report “saved” based only on a write attempt/);
+  assert.match(progress, /no verified persistent record/);
+  assert.match(
+    progress,
+    /Never put assessment answers or rubric details in the status line/
+  );
+});
+
 test("saved record template retains treatment rationale, resource scope and consolidation audit", () => {
   const template = progress.match(/```markdown\n([\s\S]*?)```/)?.[1];
   assert.ok(template);

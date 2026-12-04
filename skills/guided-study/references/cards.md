@@ -1,5 +1,7 @@
 # Anki Q&A cards
 
+This reference covers Anki retrieval cards, not the teaching cards, Flow and summary required by [grounding.md](grounding.md). Keep their identities and completion states separate; link both representations to the same source items/objectives without treating an exported deck as a teaching bundle or learner-performance evidence.
+
 Create copyable cards for the material studied or demonstrated on pretest. Anki and the learner own review scheduling. Build cards after feedback resolves each meaningful concept or mistake; deliver them at the mandatory checkpoint triggers in SKILL.md. Finalize answers only after the relevant assessment so card backs do not spoil pending questions. If the learner explicitly requests all cards up front, provide them and record that later checks are no longer cold pretests for the exposed content.
 
 ## Incremental workflow

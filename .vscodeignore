@@ -10,7 +10,8 @@
 !skills/source-to-lesson/examples/{README.md,levels-overview.md,learning-steps.txt,learning-cards.json,learning-flow.json}
 !skills/source-to-lesson/templates/unit.md
 !skills/guided-study/SKILL.md
-!skills/guided-study/references/{assessment.md,cards.md,evidence.md,progress.md,sources.md,video.md}
+!skills/guided-study/references/{assessment.md,cards.md,checker.md,evidence.md,grounding.md,progress.md,sources.md,video.md}
+!skills/guided-study/scripts/check-grounding.mjs
 !skills/guided-study/agents/openai.yaml
 !skills/guided-study/assets/icon.svg
 !prompts/codepath.md

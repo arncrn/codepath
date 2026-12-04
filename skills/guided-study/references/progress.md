@@ -2,11 +2,24 @@
 
 ## Store one current record per source and learning goal
 
-Use the available persistent-file workflow, including the Library skill when available. Create a small Markdown record when a session begins and update that same record at meaningful checkpoints. Keep extraction caches temporary. Record stable source references so the text can be reacquired; a transient local path alone is insufficient for cross-session resumption.
+Use the available persistent-file workflow, including the Library skill when available. Create a small Markdown record when a session begins, before the first assessment question, and update that same record before ending each substantive tutoring turn as well as at checkpoints. Persist the actual learner evidence, current coverage, and next action, including the pending question without its answer. Do not invent a learner response to finish a save. Keep extraction caches temporary. Record stable source references so the text can be reacquired; a transient local path alone is insufficient for cross-session resumption.
 
 Honor an explicit chat-only preference. Keep the record in the current conversation in that case and provide a portable resume block at the end. Never promise recall across new conversations without accessible saved state. Claim a persistent save only after it succeeds.
 
-Save the learner's goals, coverage map, pretest and lesson evidence, misconceptions, and card-export references; avoid storing unrelated personal details or entire copied chapters. Keep these records outside the skill package. Use the current saved version when resuming and preserve its file identity when updating. Leave scheduling to Anki: maintain no due dates, review queue, interval calculations, or reminders.
+Save the learner's goals, coverage map, pretest and lesson evidence, misconceptions, linked teaching-artifact identities/source provenance, and Anki card-export references; avoid storing unrelated personal details or entire copied chapters. Keep these records outside the skill package. Use the current saved version when resuming and preserve its file identity when updating. Leave scheduling to Anki: maintain no due dates, review queue, interval calculations, or reminders.
+
+## Find and expose the record
+
+1. Reuse a supplied record path, a previously agreed persistent Library identity, or the record already linked in this conversation. Read it and confirm the source and learning goal before updating. Do not silently create a second record when resuming or when an existing file cannot be read. If the identity is ambiguous, ask which record to use; do not search unrelated private directories or invent missing history.
+2. For a new local study, propose `~/.codepath/studies/<study-id>/record.md` as the default, outside the source repository and installed skill package. Expand `~` to the actual user home when using tools or showing links. Choose a readable source-and-goal slug; inspect any existing candidate before creating it. Never overwrite an unrelated record; choose a distinct suffix for a genuinely new source/goal. Use an already agreed private location instead when supplied. Obtain the learner's agreement before the first write of learner history unless permission for that location has already been given. Combine this with the one compact setup question when needed; do not start collecting assessment history while consent is unresolved.
+3. On the first study response, every resumption, and each checkpoint, show a clickable Markdown link and the exact record path (or the real persistent Library link/identity). Label a proposed path as **not yet saved** until the initial write and readback succeed. Do not link a nonexistent file as though it were a saved record. Do not substitute a generic claim such as “progress tracked” or “I'll remember.” At resumption, keep repair details instructor-side but show the verified record identity before the pending question.
+4. After each required save, read the saved record back and verify the source/goal, updated learner evidence, coverage, pending question, and exact next action against the intended update. For a new record, verify its initial scope and unassessed state; do not imply that later source mapping is complete. Record the last verified save time in the record as part of the update, but report success only after readback confirms it. Do not report “saved” based only on a write attempt. If another writer changed the record, reconcile from fresh contents instead of overwriting their work.
+5. Use a short learner-facing status line, for example: `Progress: [study record](<absolute-path>) — <exact record path> — saved and read back <time>; next: <objective ID>.` Keep it before the single substantive question; never append a second learning task. Never put assessment answers or rubric details in the status line. Ordinary turn updates may use the same compact line; initial, resumed, and checkpoint responses must expose the identity.
+6. If writing or readback fails, say **no verified persistent record** for the current update, identify the failed operation and last verified save if known, and provide an answer-free portable resume block immediately, not just at session end. Preserve pending questions, observed evidence, remaining scope, and export identity in that block. Never claim a failed update replaced the last saved state. Offer repair or explicit chat-only continuation before collecting more learner history; do not silently continue as if persistence worked. For an explicit chat-only preference, state **chat-only — no progress file**, keep the portable record in the conversation, and make no filesystem writes.
+
+The record is also the entry point to the current unit's teaching cards, Flow and summary. Follow [grounding.md](grounding.md) to build, register, reload and source-check those artifacts. For persistent local studies, maintain and check the structural index through [checker.md](checker.md), updating its reviewed byte digests only after the record and artifacts have been saved/read back. Keep their stable identities, source versions and local/published revisions separate from private learner history and Anki exports; do not treat a saved summary as independent source evidence.
+
+These are required tutor actions, not a runtime-enforced storage gate or a guarantee that an external AI follows them. Report actual tool results, not presumed compliance.
 
 ## Coverage tracking
 
@@ -45,6 +58,9 @@ Use this compact structure; omit empty fields and expand only as needed:
 # Study record: <source> — <goal>
 
 ## Session
+- Record: <absolute file path or persistent Library identity; conversation block for chat-only>
+- Storage mode: <persistent / chat-only / blocked, with the operation and reason>
+- Last verified save: <time intended for this write; confirmed only by successful readback, or none>
 - Source: <title, edition, persistent identifier or reacquisition instructions>
 - Version: <file metadata or fingerprint if available>
 - Locators: <page/section convention or original-media timestamp scheme>
@@ -89,6 +105,24 @@ Use this compact structure; omit empty fields and expand only as needed:
 - Core evidence gaps / unfinished supporting or reference coverage:
 - Completion claim and its limits:
 
+## Grounding artifacts
+- Bundle location: <agreed private directory, persistent Library identities, or chat-only blocks>
+- Local checker index: <grounding.json beside the local record, or unavailable with reason; never a claimed pass without a successful invocation>
+- Published guide: <canonical Codepath project root, guide ID/title and saved revision, or not published with reason>
+- Publication mappings: <local teaching-card/Flow node IDs to actual published IDs and revisions, if different>
+- Learner exposure: <artifact/section shown or voluntarily opened; unshown answers stay private>
+
+| Unit / objective IDs | Cards artifact / IDs | Flow artifact / node IDs | Summary artifact / section | Source identity/version / locators | Status / last source check |
+| --- | --- | --- | --- | --- | --- |
+
+## Grounding check
+- Action and objective IDs: <next question, actual feedback or teaching action>
+- Artifacts loaded: <actual paths/identities, revisions and relevant card/node/summary IDs>
+- Evidence retrieved: <original-source identity/version, exact locators and modality/inspection limits>
+- Blocked claims: <precise missing, stale or contradictory evidence and recovery action, or none>
+- Checked: <time and semantic/source checks actually performed; not a blanket whole-source claim>
+- Local checker: <last actual result/limitation; current snapshot digests come from the final private tool packet, not self-referential record fields>
+
 ## Anki cards
 - Export: <filename, persistent ID/version, or chat-only block>
 - Card IDs and objective/source mappings: <compact index>
@@ -109,8 +143,8 @@ Use this compact structure; omit empty fields and expand only as needed:
 
 Complete this gate before the first learner-facing response on every resumption, even when a learner question is already pending. A pending answer determines the next learning action; it does not waive record maintenance. Keep the gate instructor-side and bounded to missing or changed information, not a fresh lesson or full-book remapping.
 
-1. Load the saved record and check source identity/version. Check every inspected in-scope item for its treatment, source-grounded rationale, locator, actual coverage, and objective or retained-item link where applicable. Check that evidence, card-export identity, queued scope, and the pending question remain available. For video, also check the source interval ledger, whole-source unit/dependency links, modality-specific inspection limits, and recoverable source evidence needed for the current action. Reuse unchanged source preparation rather than restarting it because a conversation resumed. A complete-looking roadmap or a rationale remembered by the tutor is not a substitute for a saved field.
-2. If the record lacks a coverage map or treatment rationales, rebuild the missing fields from the relevant source portions and preserve existing valid performance evidence. Treat uncovered material as queued and unsupported treatment decisions as provisional. A new core objective does not inherit a neighboring objective's pass. Keep the pending question and its evidence state unchanged; keep any reconstruction that could reveal its solution out of the learner-facing response.
+1. Load the saved record and check source identity/version. Check every inspected in-scope item for its treatment, source-grounded rationale, locator, actual coverage, and objective or retained-item link where applicable. Check that evidence, Anki card-export identity, queued scope, the teaching-artifact registry and the pending question remain available. Reload the relevant teaching artifacts and retrieve original-source evidence using [grounding.md](grounding.md); check original-source provenance as well as local and published revisions. A missing or stale bundle must be rebuilt from source evidence or marked blocked, not silently replaced with a generic summary. For video, also check the source interval ledger, whole-source unit/dependency links, modality-specific inspection limits, and recoverable source evidence needed for the current action. Reuse unchanged source preparation rather than restarting it because a conversation resumed. A complete-looking roadmap or a rationale remembered by the tutor is not a substitute for a saved field.
+2. If the record lacks a coverage map or treatment rationales, rebuild the missing fields from the relevant source portions and preserve existing valid performance evidence. Treat uncovered material as queued and unsupported treatment decisions as provisional. A new core objective does not inherit a neighboring objective's pass. Keep the pending question and its evidence state unchanged; keep any reconstruction that could reveal its solution out of the learner-facing response. Restore missing artifact links and current-unit teaching content from inspected source evidence through the grounding workflow, preserving stable IDs, prior evidence and any valid published mappings. Save/read back changed artifacts before recording their verified revisions; do not invent a published destination.
 3. Save repairs to the same record and read it back to verify that each repaired field is actually present. Do not merely reconstruct missing fields in working memory or proceed directly to repeating the pending question. If nothing needs repair, no rewrite is required. If source access or saving is unavailable, record the precise blocked/provisional field where possible and provide an honest portable fallback without exposing the pending solution; do not claim a successful repair.
 4. Only after this gate, invite the pending answer or continue the saved next action. Do not reteach demonstrated material, invent a learner response, mark a question answered, or reveal solutions as part of bookkeeping. With chat-only storage, repair the current conversation record and supply an answer-free resume block instead of claiming a file save.
 
@@ -119,8 +153,8 @@ Complete this gate before the first learner-facing response on every resumption,
 ## Checkpoint and resume
 
 1. Record actual responses in concise paraphrase and note assistance and permitted resources; update the corresponding coverage items without changing their importance to match performance. Preserve treatments, rationales, retained-item links, and any source-grounded revisions. Keep the pending question answer-free. At chapter/video consolidation, record the source-to-map audit, omissions, treatment corrections, and remaining gaps rather than only checking off existing rows. For video, audit the whole timeline including later qualifications, visual-only material, TODOs, and tests not run; an interval ledger full of extracted-file names is not evidence of actual inspection or learning. Complete when the record distinguishes inspection, treatment, exposure, and performance and preserves the untouched remainder.
-2. Reconcile covered objectives with delivered card IDs and repair ready-card backlog using cards.md. Record pending reasons or reference/practice-only treatment for remaining objectives. Update assessment decisions, the card-export reference, delivery counts/counter, and the next action; preserve unresolved source issues and queued scope. Complete when another tutor can resume without reteaching passed objectives or inventing progress.
-3. Save the updated record through the persistent-file mechanism and verify success. Where required, provide its file link. Complete when storage is confirmed or the learner receives the portable fallback.
+2. Reconcile the current teaching cards, Flow and summary with source-grounded corrections using [grounding.md](grounding.md); verify changed artifacts and local/published revisions before saving their registry and latest grounding check. Show their neutral links and publication status at checkpoints without revealing pending answers. Reconcile covered objectives with delivered Anki card IDs and repair ready-card backlog using cards.md. Record pending reasons or reference/practice-only treatment for remaining objectives. Update assessment decisions, the card-export reference, delivery counts/counter, and the next action; preserve unresolved source issues and queued scope. Complete when another tutor can resume without reteaching passed objectives or inventing progress.
+3. Save the updated record through the persistent-file mechanism, read it back, and verify the intended update using the workflow above. Always provide the record link and exact path (or persistent Library identity) at a checkpoint, not only when requested. If verification fails, identify the last verified state and provide the portable fallback before further tutoring. Complete when storage is confirmed or the learner receives the portable fallback.
 4. On return, complete the resumption repair gate above before any learner-facing response. Inspect changed sections and reassess affected objectives instead of blindly applying old page mappings or grades. Remove obsolete AI review schedules from migrated records, retaining historical results. Complete when the reconciled state is saved and verified, or its limitation/fallback is explicit.
 5. After the repair gate, if an answer is pending, invite it without revealing the solution. Otherwise continue the exact next learning action; conduct review only if the learner requests it. Complete when the learner has a single clear task and no silent record-repair backlog.
 

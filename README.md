@@ -1,6 +1,6 @@
 # Codepath prototype
 
-A local source walkthrough tool for small JavaScript, TypeScript, React and Go projects. It lays out real source in an ordered row of code cards. Each walkthrough represents one behavior or scenario. Your existing coding agent can inspect the project, assemble paths, add notes and import data through MCP or the CLI.
+A local source walkthrough tool for JavaScript, TypeScript, React, Go and C# projects. It lays out real source in an ordered row of code cards. Each walkthrough represents one behavior or scenario. Your existing coding agent can inspect the project, assemble paths, add notes and import data through MCP or the CLI.
 
 This is a prototype, not a complete debugger. It runs inside VS Code as well as in a browser. Its MVP acceptance test is using Codepath to understand and comfortably review Codepath itself—not finishing every backlog feature. See TODO_LIST.md for outstanding work and the verification sections below for checks.
 
@@ -49,7 +49,7 @@ Raw HTML is displayed as text. Images display alt text only, without loading res
 
 Use **Repair source reference** to replace missing or obsolete source. Confirmation uses the fingerprint of the source actually previewed. Source changes require another preview. Old explanations and notes remain independently unreviewed until corrected or deliberately re-reviewed.
 
-Cards use local grammar coloring for JS, TS, JSX/TSX and Go. Source remains read-only. Reverse-reference lists and repeated-source occurrence controls are not part of the reading interface.
+Cards use local grammar coloring for JS, TS, JSX/TSX, Go and C#. Source remains read-only. Reverse-reference lists and repeated-source occurrence controls are not part of the reading interface.
 
 The top of each card's **code pane** shows its selected source's function name, separate from the authored title/purpose and selectable numbered source. JS/TS/JSX/TSX use parsed lexical scopes (including anonymous functions, bindings, methods and nested callbacks). The innermost function containing the selected nonwhitespace range owns it: partial ranges spanning nested callbacks name their common outer function; ranges wholly inside a nested function name that nested context. Whole-function selections name themselves. Ranges crossing functions without a common owner say **Multiple functions**, top-level/non-function code says **No enclosing function**, and unsupported/invalid or unavailable source remains explicit. This is lexical context, not a runtime call stack. Go uses balanced lexical signatures for exported/unexported functions, pointer/value and generic receiver methods, nested anonymous callbacks, function types, generic constraints and complex return types. Method names include their receiver type (for example, `Server.Handle`); callbacks include their lexical outer function (for example, `Server.Handle › anonymous`). A callback or complex signature does not make unrelated cards unknown. Malformed/unrecognized scopes remain **Unknown function**. This read-only scope extraction needs no installed Go toolchain and does not change the separate approximate Go navigation index. Names follow current saved source even when explanations are stale; the source-change warning and explicit repair/review remain independent. Reading context never reviews explanations, changes source references or saves reader data. Comparison cards derive the same lexical context from each immutable raw Git side and that card's selected range, not the live file or a whole-file context. Shared file/side scopes are parsed once per projection/budget pass. Context is read-only metadata, excluded from saved snapshots and creation-only source seals; empty selections and unsupported source remain explicit.
 
@@ -171,13 +171,21 @@ Create a walkthrough, give it a behavior name, then choose its first symbol or f
 
 Use exact line ranges for JSX buttons, anonymous callbacks, duplicate function names, or unsupported symbol shapes. Text search helps find a route or string across eligible project files. Discovery and searches are paged; continue with **More files** or **More results** rather than treating the first page as the entire repository.
 
-The scanner skips dot directories, symlinks, node_modules, vendor, dist, build, coverage and out. For extra exclusions create .codepaths-ignore in your app with one relative file/directory prefix per line. It is not full gitignore syntax.
+The scanner skips dot directories, symlinks, node_modules, vendor, dist, build, coverage, out, bin and obj. For extra exclusions create .codepaths-ignore in your app with one relative file/directory prefix per line. It is not full gitignore syntax.
 
 There is no repository-wide 200-file or 5,000-entry cutoff. Discovery advances in small request-driven chunks without reading source contents; a known eligible filename can be opened immediately, even before discovery reaches it. Source is parsed on demand and unchanged results are reused in an evictable cache (128 files and 16 MiB of estimated source/symbol data by default). Cache eviction does not make a file unavailable. The 1 MiB per-source-file bound remains.
 
 `project_overview` returns lightweight discovery progress and at most 100 filenames, **not** an exhaustive symbol index. Use `list_source_files`, `find_symbols` or `search_source`, following `nextCursor` until `complete` is true, including empty pages. `inspect_source` loads one file's symbols, line count and fingerprint. Candidate searches (`follow_calls`/`resolve_reference`) also expose continuation; partial results do not establish uniqueness or absence. Cursors are query-bound, expire after five minutes, and must be restarted if evicted or exclusions change. Native VS Code definitions load eligible targets directly instead of first scanning fallback candidates throughout the repository.
 
 This removes a coverage restriction, not every scaling bottleneck: cards still carry full-file source, walkthrough metadata is still saved as one JSON record, and the target real-world monorepo on another machine has not been benchmarked. Walkthrough archiving and automatic main-integration/PR generation are separate, unimplemented features.
+
+### C# projects
+
+Open the project/repository folder containing your `.cs` files using the same VS Code or browser workflow. No .NET SDK, project build or additional runtime dependency is required to read source, author cards/Notes/Variables, search source or inspect Git comparisons. `bin` and `obj` build outputs are excluded. Project/solution files (`.csproj`, `.sln`), Razor and generated source outside eligible saved `.cs` files are not indexed.
+
+C# syntax coloring is local. Method discovery covers common block/expression-bodied methods, constructors, generics, overloads and local functions; symbols are explicitly approximate. Overloads with the same qualified name require exact line ranges. Approximate discovery is not Roslyn: properties/accessors, operators, explicit interface implementations, primary constructors and preprocessor configurations are not resolved. Strings/comments are excluded from name discovery, including verbatim, raw and interpolated strings; calls inside interpolation are deliberately omitted. C# cards currently say **Unknown function** for enclosing lexical context instead of reporting JavaScript parser guesses. Exact source ranges still work for unindexed shapes.
+
+In VS Code, install/enable a C# language extension for precise **Follow definition** results. Codepath uses the existing definition provider first; without one, fallback is an explicitly inferred C# project name match, not namespace/type/overload resolution or proof of execution. Multiple matching definitions require a choice. Codepath does not build, run, debug or capture .NET applications automatically.
 
 ## Walkthrough overview
 

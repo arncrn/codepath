@@ -216,7 +216,11 @@ export function CodeLines({
       );
     let offset = 0;
     for (const match of inVSCode && !snapshot
-      ? line.matchAll(/[A-Za-z_$][\w$]*/g)
+      ? line.matchAll(
+          code.file.endsWith(".cs")
+            ? /@?[\p{L}_][\p{L}\p{N}_]*/gu
+            : /[A-Za-z_$][\w$]*/g
+        )
       : []) {
       if (offset < match.index)
         parts.push(

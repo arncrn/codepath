@@ -1,9 +1,11 @@
 interface:
   display_name: Guided Study
-  short_description: Study documents or videos and create Anki Q&A cards
+  short_description: Study sources with linked lessons, progress, and Anki cards
   default_prompt: Use $guided-study to prepare this source, including whole-video
-    context when applicable, then pretest what I know, skip demonstrated instruction,
-    teach gaps through retrieval practice, and create Anki Q&A cards.
+    context when applicable, and build linked teaching cards, Flow, and a source-grounded
+    summary. Show my verified progress record and artifact links, reload them with source
+    evidence before tutoring, pretest what I know, skip demonstrated instruction, teach
+    gaps through retrieval practice, and create separate Anki Q&A cards.
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

@@ -2,6 +2,8 @@
 
 ## Build a question blueprint
 
+Before presenting or grading a task, follow [grounding.md](grounding.md): load the current private history and registered teaching cards, Flow and summary, then retrieve the original-source evidence for the task and essential criteria. Keep the actual retrieval identities/locators and blocked claims in the record's grounding check. Neither a plausible summary nor a source-bound teaching-text carrier is an answer key.
+
 Read the actual section and its exercises before testing it. Use the coverage map's treatments and source-grounded rationales from [sources.md](sources.md): core objectives are the observable abilities attached to understand-and-apply items, not whichever topics happen to have exercises. Check that prerequisites and consequential distinctions have not been hidden in supporting, reference, or duplicate treatments. Correct an unsupported treatment before building the assessment, and preserve the reason for the change.
 
 For video, complete the whole-source pass in [video.md](video.md) before finalizing objectives. Retrieve the current unit's detailed segments and needed visuals, including distant corrections/qualifications; do not build a rubric from an opening excerpt or a transcript alone when consequential visual evidence is needed. A later code correction, an unimplemented safeguard, or a test explicitly not run must qualify the earlier demonstration. Verify exact code, numbers, and outcomes against adequate source evidence rather than uncertain ASR/OCR. Keep unsupported details blocked instead of grading them as fact. Watching a demonstrated procedure is not evidence that the learner can perform it, especially for physical skills.

@@ -2,6 +2,7 @@ import path from "node:path";
 import ts from "typescript";
 import type { SourceIndex, Position, ReferenceResult } from "./types.mjs";
 import { read, hash, mask, sourceFile } from "./indexer.mjs";
+import { maskCSharp } from "./csharp-source.mjs";
 
 // Resolve one clicked identifier, not all calls in its containing function.
 // This fallback deliberately does not claim type/import/receiver resolution.
@@ -32,10 +33,12 @@ export function resolveReference(
     lines.slice(0, line - 1).reduce((n, s) => n + s.length + 1, 0) + column;
   let name: string | undefined;
   const go = file.endsWith(".go");
-  if (go) {
-    for (const match of mask(text).matchAll(/[A-Za-z_]\w*/g)) {
+  const csharp = file.endsWith(".cs");
+  if (go || csharp) {
+    const clean = csharp ? maskCSharp(text) : mask(text);
+    for (const match of clean.matchAll(/@?[\p{L}_][\p{L}\p{N}_]*/gu)) {
       if (match.index <= offset && offset < match.index + match[0].length) {
-        name = match[0];
+        name = match[0].replace(/^@/, "");
         break;
       }
     }
@@ -89,7 +92,9 @@ export function resolveReference(
       (go
         ? s.file.endsWith(".go") &&
           path.posix.dirname(s.file) === path.posix.dirname(file)
-        : !s.file.endsWith(".go"))
+        : csharp
+          ? s.file.endsWith(".cs")
+          : !s.file.endsWith(".go") && !s.file.endsWith(".cs"))
   );
   if (go) {
     const pkg = mask(text).match(/\bpackage\s+(\w+)/)?.[1];

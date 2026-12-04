@@ -1,13 +1,13 @@
 # Study handoff: reuse guided-study
 
-The sibling [guided-study](../../guided-study/SKILL.md) package was supplied by the user and imported unchanged. It already implements the requested diagnostic-first tutorial, coverage accounting, targeted teaching, progress/resumption and incremental Anki exports. Read it and its references rather than maintaining a competing tutor here.
+The sibling [guided-study](../../guided-study/SKILL.md) package was originally supplied by the user and is maintained here. It owns the diagnostic-first tutorial, coverage accounting, targeted teaching, visible progress/resumption, linked teaching-artifact retrieval and incremental Anki exports. Read it and its references rather than maintaining a competing tutor here. When it calls this skill's Prepare path to build teaching materials, return the source-linked artifacts to its progress registry; do not recursively invoke the Study handoff.
 
 ## Responsibility split
 
 | Component            | Responsibility                                                                                                                                                                                                      |
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | source-to-lesson     | Inspect sources, model the subject, prepare meaningful units, first-time-reader Overviews, useful test criteria/prompts, human-readable teaching scripts/Flow and faithful movement media                           |
-| guided-study         | Conduct the live tutorial, wait for actual answers, decide which assessed objectives can bypass instruction, teach gaps, check fresh applications, preserve coverage/progress and deliver cumulative Anki Q&A cards |
+| guided-study         | Conduct the live tutorial, wait for actual answers, decide which assessed objectives can bypass instruction, teach gaps, check fresh applications, preserve coverage/progress, build/reload the teaching-artifact bundle using the Prepare path and deliver cumulative Anki Q&A cards |
 | codepath             | Publish and verify the source-linked teaching materials when requested; not a student grading engine or spaced-repetition scheduler                                                                                 |
 | Anki and the learner | Own review intervals, due dates, review queues and reminders; neither authoring nor tutoring skill maintains a parallel schedule                                                                                    |
 
@@ -20,10 +20,11 @@ Follow the companion's own reference-reading contract:
 - [Sources and coverage](../../guided-study/references/sources.md) when mapping/opening a source.
 - [Assessment](../../guided-study/references/assessment.md) before pretesting, skipping instruction or evaluating a unit.
 - [Anki cards](../../guided-study/references/cards.md) at start/resumption and when preparing/delivering cards.
-- [Progress](../../guided-study/references/progress.md) when saving or resuming; agree a suitable private artifact location, honor chat-only preferences, and keep learner files outside installed/shared skills.
+- [Progress](../../guided-study/references/progress.md) at session start, when saving or resuming; agree a suitable private artifact location, expose the verified record identity, honor chat-only preferences, and keep learner files outside installed/shared skills.
+- [Grounding](../../guided-study/references/grounding.md) at startup/resumption and before teaching or grading; build the current unit's teaching cards, Flow and summary, register their real identities/revisions and original-source provenance, and reload them with the actual learner history and supporting source evidence.
 - [Evidence](../../guided-study/references/evidence.md) when explaining research or changing the protocol; do not turn ordinary coaching into a research lecture. Its supplied paper summaries were read as design rationale, not independently reverified during this packaging task.
 
-The original resource remains the source of truth. A prepared unit map/lesson can assist the tutor, but a text-storage carrier or a broad Overview is not proof that all source content has been inspected. Preserve the whole requested scope separately from today's portion, with unread/untested items queued rather than silently dropped.
+The original resource remains the source of truth. The linked teaching bundle is required by default, with authorized Codepath publication when available and explicitly labeled local drafts otherwise; preserve explicit chat-only or lighter-workflow choices and their limits. A prepared unit map/lesson can assist the tutor, but a text-storage carrier or a broad Overview is not proof that all source content has been inspected. Preserve the whole requested scope separately from today's portion, with unread/untested items queued rather than silently dropped.
 
 ## Desired learner experience
 

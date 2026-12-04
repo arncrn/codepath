@@ -5,6 +5,7 @@ import ts from "typescript";
 import type { SourceSymbol, CallSite } from "./types.mjs";
 import { javascriptFunctionScopes } from "./source-functions.mjs";
 import { goFunctionScopes } from "./go-function-scopes.mjs";
+import { parseCSharp } from "./csharp-source.mjs";
 export const hash = (s: string) =>
   crypto.createHash("sha256").update(s).digest("hex").slice(0, 20);
 export const sourceExtensions = new Set([
@@ -17,6 +18,7 @@ export const sourceExtensions = new Set([
   ".mts",
   ".cts",
   ".go",
+  ".cs",
 ]);
 export const ignoredDirectories = new Set([
   "node_modules",
@@ -25,6 +27,8 @@ export const ignoredDirectories = new Set([
   "build",
   "coverage",
   "out",
+  "bin",
+  "obj",
 ]);
 export function read(root: string, file: string) {
   root = fs.realpathSync(root);
@@ -123,6 +127,7 @@ export function callsIn(source: ts.SourceFile, node: ts.Node = source) {
   return calls;
 }
 export function parseFile(file: string, text: string) {
+  if (file.endsWith(".cs")) return parseCSharp(file, text);
   const list: SourceSymbol[] = [],
     line = (p: number) => text.slice(0, p).split("\n").length;
   if (file.endsWith(".go")) {

@@ -74,6 +74,7 @@ test("browser bundle includes only required grammars and no TypeScript compiler"
       .sort(),
     [
       "clike.js",
+      "csharp.js",
       "go.js",
       "javascript.js",
       "jsx.js",
@@ -151,6 +152,20 @@ test("Go grammar handles raw multiline strings, comments and declarations", () =
   );
   assert.ok(runs.some((run) => run.line === 6 && run.kind === "string"));
   assert.ok(runs.some((run) => run.text === "42" && run.kind === "number"));
+});
+
+test("C# grammar colors declarations and conserves verbatim/interpolated source", () => {
+  const runs = checkedRuns(
+    "Checkout.cs",
+    'public class Checkout {\r\n  // 😀 comment\r\n  public int Count() => 42;\r\n  string path = @"C:\\temp";\r\n  string label = $"Count: {Count()}";\r\n}'
+  );
+  assert.ok(
+    runs.some((run) => run.text === "public" && run.kind === "keyword")
+  );
+  assert.ok(runs.some((run) => run.text === "Checkout" && run.kind === "type"));
+  assert.ok(runs.some((run) => run.text === "42" && run.kind === "number"));
+  assert.ok(runs.some((run) => run.line === 2 && run.kind === "comment"));
+  assert.ok(runs.some((run) => run.line === 4 && run.kind === "string"));
 });
 
 test("text and UTF-16 coordinates survive hostile text, CRLF, tabs, blank lines and incomplete code", () => {

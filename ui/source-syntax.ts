@@ -27,11 +27,13 @@
  */
 import { refractor } from "refractor/core";
 import go from "refractor/go";
+import csharp from "refractor/csharp";
 import tsx from "refractor/tsx";
 import type { RootContent } from "hast";
 
 refractor.register(tsx);
 refractor.register(go);
+refractor.register(csharp);
 
 export type SyntaxKind =
   | "plain"
@@ -64,6 +66,7 @@ const languages: Readonly<Record<string, string>> = {
   jsx: "jsx",
   tsx: "tsx",
   go: "go",
+  cs: "csharp",
 };
 const kinds: Readonly<Record<string, SyntaxKind>> = {
   "plain-text": "plain",
